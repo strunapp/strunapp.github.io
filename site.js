@@ -8,22 +8,26 @@
   // ---------- the wind: grains of the runner, blown off her trailing edge ----------
   const wind = document.querySelector('.wind');
   const button = document.querySelector('.motion');
-  const W = 1730, H = 1271;
+  const W = 1744, H = 1284;
   const VERT = `
-attribute vec2 home; attribute vec4 color; uniform float time, gust, dot; varying vec4 vColor;
-float hash(float n) { return fract(sin(n * 91.7 + home.x * 12.9898 + home.y * 78.233) * 43758.5453); }
+attribute vec2 home; attribute vec4 color; attribute float copy; uniform float time, gust, dot; varying vec4 vColor;
+float hash(float n) { return fract(sin(n * 91.7 + copy * 37.1 + home.x * 12.9898 + home.y * 78.233) * 43758.5453); }
+float n1(float v) { float i = floor(v), f = fract(v); f = f * f * (3.0 - 2.0 * f); return mix(fract(sin(i * 127.1) * 43758.5453), fract(sin((i + 1.0) * 127.1) * 43758.5453), f); }
 void main() {
-  float life = fract(color.a + time * (0.10 + 0.10 * hash(1.0)));
-  float reach = (60.0 - log(1.0 - 0.985 * hash(2.0)) * 215.0) * gust;
-  float d = reach * life * (0.55 + 0.45 * life);
+  float life = fract(color.a + hash(6.0) + time * (0.09 + 0.09 * hash(1.0)));
+  float reach = (50.0 - log(1.0 - 0.985 * hash(2.0)) * 175.0) * gust;
+  float d = reach * life * (0.4 + 0.6 * life);
+  // Neighbours drift together, so the sand moves in wisps and not as loose dots.
+  float s = smoothstep(0.0, 360.0, d);
   vec2 p = home;
   p.x -= d;
-  p.y += (hash(3.0) - 0.5) * d * 0.2 + sin(p.x * 0.011 + time * 1.7 + hash(4.0) * 1.5) * 26.0 * smoothstep(0.0, 260.0, d) - d * 0.03;
+  p.y += (n1(home.y * 0.012 + d * 0.004 - time * 0.22) - 0.5) * 150.0 * s + (hash(3.0) - 0.5) * d * 0.05;
   gl_Position = vec4(p.x / ${W}.0 * 2.0 - 1.0, 1.0 - p.y / ${H}.0 * 2.0, 0.0, 1.0);
-  gl_PointSize = dot * (hash(5.0) > 0.72 ? 1.6 : 1.05);
-  vColor = vec4(color.rgb, smoothstep(0.0, 0.05, life) * (1.0 - smoothstep(0.45, 1.0, life)));
+  gl_PointSize = max(1.5, dot * (0.8 + hash(5.0)));
+  vColor = vec4(color.rgb, 0.85 * smoothstep(0.0, 0.05, life) * (1.0 - life));
 }`;
-  const FRAG = 'precision mediump float; varying vec4 vColor; void main() { gl_FragColor = vec4(vColor.rgb * vColor.a, vColor.a); }';
+  const FRAG = `precision mediump float; varying vec4 vColor;
+void main() { float a = vColor.a * (1.0 - smoothstep(0.28, 0.5, length(gl_PointCoord - 0.5))); gl_FragColor = vec4(vColor.rgb * a, a); }`;
 
   async function blow() {
     const canvas = document.createElement('canvas');
@@ -42,19 +46,20 @@ void main() {
     gl.linkProgram(program);
     if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
     gl.useProgram(program);
-    // Each record: x, y (16 bit), r, g, b, seed. Drawn twice with other seeds, for a denser stream.
-    const n = raw.length / 8;
-    const all = new Uint8Array(raw.length * 2);
-    all.set(raw);
-    all.set(raw, raw.length);
-    for (let i = n; i < n * 2; i++) all[i * 8 + 7] = (all[i * 8 + 7] + 128) & 255;
+    // Each record: x, y (16 bit), r, g, b, seed; a ninth to twelfth byte tells the copies apart.
+    const n = raw.length / 8, COPIES = 4;
+    const all = new Uint8Array(n * COPIES * 12);
+    for (let c = 0, o = 0; c < COPIES; c++) for (let i = 0; i < n; i++, o += 12) {
+      all.set(raw.subarray(i * 8, i * 8 + 8), o);
+      all[o + 8] = c;
+    }
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
     gl.bufferData(gl.ARRAY_BUFFER, all, gl.STATIC_DRAW);
-    const at = (name) => gl.getAttribLocation(program, name);
-    gl.enableVertexAttribArray(at('home'));
-    gl.vertexAttribPointer(at('home'), 2, gl.UNSIGNED_SHORT, false, 8, 0);
-    gl.enableVertexAttribArray(at('color'));
-    gl.vertexAttribPointer(at('color'), 4, gl.UNSIGNED_BYTE, true, 8, 4);
+    for (const [name, size, type, norm, from] of [['home', 2, gl.UNSIGNED_SHORT, false, 0], ['color', 4, gl.UNSIGNED_BYTE, true, 4], ['copy', 1, gl.UNSIGNED_BYTE, false, 8]]) {
+      const at = gl.getAttribLocation(program, name);
+      gl.enableVertexAttribArray(at);
+      gl.vertexAttribPointer(at, size, type, norm, 12, from);
+    }
     const u = (name) => gl.getUniformLocation(program, name);
     const uTime = u('time'), uGust = u('gust'), uDot = u('dot');
     gl.enable(gl.BLEND);
@@ -82,9 +87,9 @@ void main() {
       time += dt * (1 + Math.min(push, 1.1) * 0.6);
       gl.uniform1f(uTime, time);
       gl.uniform1f(uGust, gust);
-      gl.uniform1f(uDot, Math.max(1, (canvas.width / W) * 4.4));
+      gl.uniform1f(uDot, (canvas.width / W) * 2.9);
       gl.clear(gl.COLOR_BUFFER_BIT);
-      gl.drawArrays(gl.POINTS, 0, n * 2);
+      gl.drawArrays(gl.POINTS, 0, n * COPIES);
     };
     const go = () => {
       cancelAnimationFrame(frame);

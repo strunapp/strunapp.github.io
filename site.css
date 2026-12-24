@@ -71,8 +71,8 @@ h2 + .lead { margin-top: 20px; }
 :lang(he) .hero h1 { font-size: clamp(54px, 7vw, 104px); line-height: 1.02; letter-spacing: 0; }
 .hero .lead { margin-top: 26px; max-width: 24em; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 30px; }
-/* The runner is 1730 x 1271 with her own body in the right half; the wind takes the left. */
-.wind { position: absolute; inset-inline-end: max(0px, (100vw - 1440px) / 2); top: 50%; height: min(94%, 62vw); aspect-ratio: 1730 / 1271; translate: 0 -50%; }
+/* The runner is 1744 x 1284 with her own body in the right half; the wind takes the left. */
+.wind { position: absolute; inset-inline-end: max(0px, (100vw - 1440px) / 2); top: 50%; height: min(94%, 62vw); aspect-ratio: 1744 / 1284; translate: 0 -50%; }
 .wind img, .wind canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .wind.live .trail { visibility: hidden; }
 [dir='rtl'] .wind { scale: -1 1; }

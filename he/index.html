@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Strun: ריצה וכוח בתכנית אחת</title>
@@ -13,13 +13,14 @@
 <meta property="og:url" content="https://strunapp.github.io/he/">
 <meta property="og:image" content="https://strunapp.github.io/img/share-he.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#2B3CF0">
+<meta name="theme-color" content="#EFEAE2">
 <link rel="canonical" href="https://strunapp.github.io/he/">
 <link rel="alternate" hreflang="en" href="https://strunapp.github.io/">
 <link rel="alternate" hreflang="he" href="https://strunapp.github.io/he/">
 <link rel="icon" href="../img/icon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../img/icon-180.png">
-<link rel="stylesheet" href="../site.css?v=f8812ffba5">
+<link rel="stylesheet" href="../site.css?v=4c74c72052">
+<script src="../site.js?v=19c9a1d9cc" defer></script>
 </head>
 <body class="home">
 <a class="skip" href="#main">דילוג לתוכן</a>
@@ -32,16 +33,26 @@
 </header>
 <main id="main">
 <section class="hero">
+<div class="wind" data-grains="../wind.bin">
+<img class="trail" src="../img/sprint-trail.webp" alt="" width="1730" height="1271">
+<img src="../img/sprint.webp" alt="רצה בספרינט, וגרגרים ממנה מתעופפים ברוח" width="1730" height="1271" fetchpriority="high">
+</div>
 <div class="hero-text">
 <h1>ריצה. כוח. תכנית אחת.</h1>
 <p class="lead">Strun מתכננת יחד את הריצה ואת אימוני הכוח, כדי שהימים הקשים לא יתנגשו.</p>
 <div class="actions"><p class="soon">בקרוב ב-App Store</p><a class="button" href="#week">לשבוע לדוגמה</a></div>
 <p class="needs">ל-iPhone עם iOS 16.4 ומעלה. מתחילים בחינם; התכנית המלאה ותכונות ה-AI דורשות מינוי.</p>
 </div>
+<button class="motion" type="button" hidden data-pause="השהיית האנימציה" data-play="הפעלת האנימציה"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="i-play" d="M8 5l11 7-11 7z"/></svg></button>
+</section>
+
+<section class="band three">
+<div class="head"><h2>ריצה. כוח. תזונה.</h2>
+<p class="lead">האימונים של היום ויעדי האוכל, במקום אחד.</p></div>
 <div class="trio">
-<div class="phone side first"><img src="../img/app-workout-he-960.webp" srcset="../img/app-workout-he-480.webp 480w, ../img/app-workout-he-960.webp 960w" sizes="(max-width: 640px) 66vw, 272px" alt="סט במסך האימון: לחיצת חזה, 67.5 קילו ל-5 חזרות" width="960" height="2086"></div>
-<div class="phone mid"><img src="../img/app-today-he-960.webp" srcset="../img/app-today-he-480.webp 480w, ../img/app-today-he-960.webp 960w" sizes="(max-width: 640px) 66vw, 272px" alt="מסך היום: ריצת טמפו, אימון פלג גוף עליון ויעדי האוכל" width="960" height="2086"></div>
-<div class="phone side last"><img src="../img/app-meal-he-960.webp" srcset="../img/app-meal-he-480.webp 480w, ../img/app-meal-he-960.webp 960w" sizes="(max-width: 640px) 66vw, 272px" alt="ארוחת צהריים רשומה, עם תמונה של הצלחת ו-640 קלוריות" width="960" height="2086"></div>
+<div class="phone side first"><img src="../img/app-workout-he-960.webp" srcset="../img/app-workout-he-480.webp 480w, ../img/app-workout-he-960.webp 960w" sizes="(max-width: 640px) 66vw, 310px" alt="סט במסך האימון: לחיצת חזה, 67.5 קילו ל-5 חזרות" width="960" height="2086" loading="lazy"></div>
+<div class="phone mid"><img src="../img/app-today-he-960.webp" srcset="../img/app-today-he-480.webp 480w, ../img/app-today-he-960.webp 960w" sizes="(max-width: 640px) 66vw, 310px" alt="מסך היום: ריצת טמפו, אימון פלג גוף עליון ויעדי האוכל" width="960" height="2086" loading="lazy"></div>
+<div class="phone side last"><img src="../img/app-meal-he-960.webp" srcset="../img/app-meal-he-480.webp 480w, ../img/app-meal-he-960.webp 960w" sizes="(max-width: 640px) 66vw, 310px" alt="ארוחת צהריים רשומה, עם תמונה של הצלחת ו-640 קלוריות" width="960" height="2086" loading="lazy"></div>
 </div>
 </section>
 
@@ -62,22 +73,26 @@
 
 <section class="band run">
 <h2>ריצה, מ-5K ראשון ועד אולטרה מרתון</h2>
-<div class="around">
-<ul class="points"><li><h3>תאריך של מרוץ, או רק מרחק</h3><p>מתאמנים ליום מסוים, או מתקדמים בלי תאריך.</p></li>
-<li><h3>קצב לכל שלב</h3><p>לחימום, לחזרות ולשחרור יש קצב משלהם.</p></li></ul>
+<div class="scene">
+<div class="photo"><img src="../img/athlete-run.webp" alt="גבר רץ על טיילת ליד הים בבוקר" width="864" height="1152" loading="lazy"></div>
 <div class="phone "><img src="../img/app-run-he-960.webp" srcset="../img/app-run-he-480.webp 480w, ../img/app-run-he-960.webp 960w" sizes="(max-width: 640px) 72vw, 330px" alt="מסך הריצה: קצב נוכחי 4:29 לק״מ, בדיוק בקצב, עם זמן, מרחק והזמן שנותר בשלב" width="960" height="2086" loading="lazy"></div>
-<ul class="points"><li><h3>מקליטה את הריצה</h3><p>בחוץ עם GPS או על הליכון, עם הנחיות קוליות ותצוגה חיה במסך הנעול.</p></li>
+<ul class="points"><li><h3>תאריך של מרוץ, או רק מרחק</h3><p>מתאמנים ליום מסוים, או מתקדמים בלי תאריך.</p></li>
+<li><h3>קצב לכל שלב</h3><p>לחימום, לחזרות ולשחרור יש קצב משלהם.</p></li>
+<li><h3>מקליטה את הריצה</h3><p>בחוץ עם GPS או על הליכון, עם הנחיות קוליות ותצוגה חיה במסך הנעול.</p></li>
 <li><h3>עובדת עם Apple Watch</h3><p>שולחים ריצות מתוכננות לאפליקציית האימונים בשעון.</p></li></ul>
 </div>
 </section>
 
 <section class="band lift">
-<div class="words"><h2>כוח, מסת שריר או שניהם</h2>
+<h2>כוח, מסת שריר או שניהם</h2>
+<div class="scene">
 <ul class="points"><li><h3>משקלים שמתקדמים איתכם</h3><p>סטים, חזרות, משקלים ומנוחה, לפי מה שאתם רושמים.</p></li>
 <li><h3>מתאימה לחדר הכושר שלכם</h3><p>מחליפים תרגיל, יוצרים סופרסט או מוסיפים מכונה משלכם.</p></li>
 <li><h3>איך מבצעים</h3><p>הסבר, השרירים שעובדים, ותמונה או סרטון קצר.</p></li>
-<li><h3>טיימר מנוחה</h3><p>ממשיך גם כשהמסך נעול.</p></li></ul></div>
+<li><h3>טיימר מנוחה</h3><p>ממשיך גם כשהמסך נעול.</p></li></ul>
 <div class="phone "><img src="../img/app-strength-he-960.webp" srcset="../img/app-strength-he-480.webp 480w, ../img/app-strength-he-960.webp 960w" sizes="(max-width: 640px) 72vw, 330px" alt="מסך ההתקדמות: מקסימום משוער בלחיצת חזה, לחיצת כתפיים, סקוואט ודדליפט לאורך 12 שבועות" width="960" height="2086" loading="lazy"></div>
+<div class="photo"><img src="../img/athlete-squat.webp" alt="אישה בתחתית סקוואט עם מוט בחדר כושר" width="864" height="1152" loading="lazy"></div>
+</div>
 </section>
 
 <section class="band food">
@@ -111,6 +126,7 @@
 <rect x="8" y="8" width="1184" height="504" rx="252"/>
 <rect x="60" y="60" width="1080" height="400" rx="200"/>
 <rect x="112" y="112" width="976" height="296" rx="148"/>
+<path class="lap" pathLength="100" d="M600 460H260A200 200 0 0 1 260 60H940A200 200 0 0 1 940 460Z"/>
 </g>
 </svg>
 <div><img src="../img/icon-512.png" alt="" width="96" height="96" loading="lazy">

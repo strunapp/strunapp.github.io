@@ -1,6 +1,6 @@
 The font files in this folder are used under the SIL Open Font License, Version 1.1, reproduced below.
 ArchivoCondensed-Black.ttf: see the Archivo copyright line below.
-SecularOne-Regular.ttf: copyright notice is inside the font file.
+Rubik-ExtraBold.ttf: Copyright 2015 The Rubik Project Authors (https://github.com/googlefonts/rubik)
 
 Copyright 2020 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo)
 

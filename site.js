@@ -149,7 +149,7 @@ void main() { float a = vColor.a * (1.0 - smoothstep(0.28, 0.5, length(gl_PointC
   for (const box of all('.photo')) {
     const img = box.querySelector('img');
     whenSeen(box, () => [
-      box.animate([{ clipPath: rtl > 0 ? 'inset(0 45% 0 0 round 28px)' : 'inset(0 0 0 45% round 28px)' }, { clipPath: 'inset(0 0 0 0 round 28px)' }], { duration: 1100, easing: OUT, fill: 'backwards' }),
+      box.animate([{ clipPath: rtl > 0 ? 'inset(0 45% 0 0)' : 'inset(0 0 0 45%)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 1100, easing: OUT, fill: 'backwards' }),
       img.animate([{ transform: 'scale(1.12)' }, { transform: 'none' }], { duration: 1500, easing: OUT, fill: 'backwards' }),
     ], 0.2);
   }
@@ -171,8 +171,4 @@ void main() { float a = vColor.a * (1.0 - smoothstep(0.28, 0.5, length(gl_PointC
     }, { threshold: 1 });
     io.observe(total);
   }
-
-  // One fast lap at the end.
-  const lap = document.querySelector('.lap');
-  whenSeen(document.querySelector('.close'), () => [lap.animate([{ strokeDashoffset: 0 }, { strokeDashoffset: -200 * rtl }], { duration: 4200, easing: 'cubic-bezier(0.45, 0, 0.15, 1)', fill: 'backwards' })]);
 })();
